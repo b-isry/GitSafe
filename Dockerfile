@@ -30,6 +30,10 @@ WORKDIR /app
 # Copy binary from builder
 COPY --from=builder /app/gitsafe .
 
+# The server creates its output directory (default ./backups) at startup, but
+# /app is root-owned and the process runs as gitsafe, so create it here.
+RUN mkdir -p /app/backups && chown gitsafe:gitsafe /app/backups
+
 # Runtime entrypoint: makes the (possibly root-owned) persistent-disk mount
 # writable to the gitsafe user, then drops privileges via su-exec.
 COPY entrypoint.sh /entrypoint.sh
