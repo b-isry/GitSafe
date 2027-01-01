@@ -97,6 +97,7 @@ func Load(path string) (Config, error) {
 	content, err := os.ReadFile(path)
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) {
+			cfg.expandEnv()
 			return cfg, nil
 		}
 		return Config{}, fmt.Errorf("read config file %q: %w", path, err)

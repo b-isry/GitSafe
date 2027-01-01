@@ -197,3 +197,21 @@ func TestConfigBaseURLOrDefault(t *testing.T) {
 		}
 	})
 }
+
+// The Docker image ships no config.yaml, so environment overrides must still
+// apply when the file is missing.
+func TestLoadMissingFileAppliesEnv(t *testing.T) {
+	t.Setenv("GITSAFE_BASE_URL", "https://gitsafe.example.com")
+	t.Setenv("GITSAFE_TRUSTED_PROXY_HEADER", "CF-Connecting-IP")
+
+	cfg, err := Load(filepath.Join(t.TempDir(), "config.yaml"))
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if got := cfg.BaseURLOrDefault(); got != "https://gitsafe.example.com" {
+		t.Errorf("base URL = %q, want the GITSAFE_BASE_URL value", got)
+	}
+	if cfg.TrustedProxyHeader != "CF-Connecting-IP" {
+		t.Errorf("trusted proxy header = %q, want the env value", cfg.TrustedProxyHeader)
+	}
+}
