@@ -214,15 +214,13 @@ a { color: inherit; text-decoration: none; }
 .hero-card__cta:active { transform: scale(0.99); }
 
 .hero-card__trust {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+  max-width: 560px;
   margin: var(--space-4) 0 0;
   font-size: 12px;
   line-height: 16px;
   color: var(--neutral-weak);
 }
+.hero-card__trust svg { margin-right: 4px; vertical-align: -1px; }
 
 /* Connected dashboard */
 .dashboard {
@@ -1259,6 +1257,7 @@ a { color: inherit; text-decoration: none; }
 
 .hero-card--landing {
   max-width: 720px;
+  margin: 0 auto;
   padding: var(--space-8) var(--space-6);
 }
 .hero-card--landing .hero-card__icon { width: 64px; height: 64px; }
